@@ -1,0 +1,39 @@
+# Cloudflare Pages headers file.
+#
+# Everything in web/ is copied verbatim into build/web/ by `flutter build web`,
+# so this file ends up at the root of the deployed site where Pages reads it.
+#
+# CACHING NOTE: Flutter web output filenames are NOT content-hashed
+# (main.dart.js keeps the same name every build). Long immutable caching on
+# those files would serve a stale app after deploy. The entry points below are
+# therefore held to revalidate-every-time; everything else uses Cloudflare's
+# default CDN behavior, which is safe.
+
+/index.html
+  Cache-Control: no-cache, must-revalidate
+
+/flutter_bootstrap.js
+  Cache-Control: no-cache, must-revalidate
+
+/flutter_service_worker.js
+  Cache-Control: no-cache, must-revalidate
+
+/version.json
+  Cache-Control: no-cache, must-revalidate
+
+/main.dart.js
+  Cache-Control: no-cache, must-revalidate
+
+# Baseline security headers.
+# X-Frame-Options DENY blocks this form from being embedded in an iframe on any
+# site, including Nederman properties. If you need to embed it, change DENY to
+# SAMEORIGIN, or swap in a Content-Security-Policy frame-ancestors directive.
+#
+# No Content-Security-Policy is set here on purpose: Flutter's CanvasKit
+# renderer needs wasm-unsafe-eval, and a slightly-wrong CSP breaks the app with
+# a blank screen and no obvious error. Add one deliberately, and test it, rather
+# than inheriting a guess.
+/*
+  X-Content-Type-Options: nosniff
+  Referrer-Policy: strict-origin-when-cross-origin
+  X-Frame-Options: DENY

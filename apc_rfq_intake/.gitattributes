@@ -1,0 +1,7 @@
+# The Cloudflare Pages build runs on Linux. If cloudflare-build.sh is ever
+# committed with CRLF line endings from a Windows editor, the build fails with
+# an opaque "\r: command not found". Force LF for shell scripts and the Pages
+# config files regardless of local git autocrlf settings.
+*.sh text eol=lf
+_headers text eol=lf
+_redirects text eol=lf
